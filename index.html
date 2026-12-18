@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owen Ingraham portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a graduate software developer. Visitors browse projects with gameplay videos and screenshots, skills, experience and contact details. It has a deep space theme, opening with a looping video of a real-time rendered space scene. Also known as a developer portfolio, personal site or online CV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#071e26;--bg2:#0c2a35;--card:#103440;--ink:#eaf6f8;--mute:#a9c4cb;--acc:#ff6b4a;--cool:#7fd6e6;--line:#1d4a57}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin-bottom:28px}
+a{color:var(--cool)}a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;background:var(--acc);color:#1a0904}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.tags li{font-size:13.5px;padding:3px 10px;border-radius:999px;background:var(--bg2);color:var(--cool)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:rgba(7,30,38,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:"Space Grotesk";font-size:19px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:8px 2px}
+nav a:hover{color:var(--acc)}
+</style>
+<nav><div class="wrap"><b>Owen Ingraham</b><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+
+<style>
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero p.lead{font-size:clamp(18px,2vw,21px);color:var(--mute);max-width:34em;margin:18px 0 26px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero .meta{margin-top:26px;color:var(--mute);font-size:15px}
+.hv{margin:0}.hv video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:20px;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.hv figcaption{color:var(--mute);font-size:14px;margin-top:10px}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}}
+</style>
+<header class="band hero"><div class="wrap">
+ <div>
+  <h1>Graduate software developer</h1>
+  <p class="lead">I'm completing a BSc (Hons) in Games Development (Software) at Glasgow Caledonian University, graduating in June 2027. I write software in C# and C++, and I enjoy the hard parts: making things fast, reliable and satisfying to use.</p>
+  <div class="cta"><a class="btn" href="#projects">See my projects</a><a class="btn alt" href="Owen-Ingraham-CV.pdf">Download my CV</a></div>
+  <p class="meta">Glasgow, Scotland. Looking for software roles in Glasgow or Edinburgh.</p>
+ </div>
+ <figure class="hv"><video id="hero-vid" src="media/space.mp4" poster="media/space-poster.jpg" autoplay muted loop playsinline aria-label="Video of my OpenGL space scene: a sun, moons and meteors lit in real time"></video><figcaption>My C++ and OpenGL renderer running live: deferred lighting, thousands of instanced meteors and compute-shader bloom.</figcaption></figure>
+</div></header>
+
+<style>
+.bring{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.bring .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px}
+.bring b{display:block;font-family:"Space Grotesk";font-size:22px;color:var(--acc);margin-bottom:4px}
+.bring p{margin:0;color:var(--mute);font-size:15.5px}
+</style>
+<section class="band bring" aria-label="What I bring to a software team"><div class="wrap" id="bring"></div></section>
+
+<style>
+#projects{background:var(--bg2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+.proj{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.shot{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;padding:16px;background:repeating-linear-gradient(135deg,#0c2a35 0 14px,#0f303c 14px 28px);color:var(--mute);font-size:14px;border-bottom:1px solid var(--line)}
+.shot b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
+.media{aspect-ratio:16/9;background:#000;border-bottom:1px solid var(--line)}.media img,.media video{width:100%;height:100%;object-fit:cover;display:block}.media.fit img{object-fit:contain;background:#22b45a}
+.proj .body{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1}
+.proj h3{font-size:24px}
+.proj .sub{color:var(--acc);font-weight:600;font-size:14.5px;margin:6px 0 10px}
+.proj ul.pts{margin:4px 0 0;padding-left:20px}.proj ul.pts li{margin:6px 0}
+.proj .links{margin-top:auto;padding-top:16px;display:flex;flex-wrap:wrap;gap:16px;font-weight:600}
+.proj.wide{grid-column:1/-1}
+@media(min-width:900px){.proj.wide{flex-direction:row}.proj.wide .media{flex:1.2;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}.proj.wide .shot{flex:1.1;aspect-ratio:auto;min-height:300px;border-bottom:0;border-right:1px solid var(--line)}.proj.wide .body{flex:1}}
+</style>
+<section class="band" id="projects"><div class="wrap">
+ <h2>Projects</h2>
+ <div class="grid" id="plist"></div>
+</div></section>
+
+<style>
+.tiers{display:grid;gap:18px}
+.tier{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:start;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.tier h3{font-size:20px;padding-top:6px}
+.tier .tags li{font-size:15px;padding:6px 14px;background:var(--card);color:var(--ink)}
+.tier:first-child .tags li{background:var(--acc);color:#1a0904}
+@media(max-width:560px){.tier{grid-template-columns:1fr}}
+</style>
+<section class="band" id="skills"><div class="wrap">
+ <h2>Skills</h2>
+ <div class="tiers" id="tiers"></div>
+</div></section>
+
+<style>
+#about{background:var(--bg2)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.two p{max-width:36em;margin:0 0 16px}
+.tl{list-style:none;margin:0;padding:0}
+.tl li{position:relative;padding:0 0 22px 26px;border-left:2px solid var(--line)}
+.tl li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--acc)}
+.tl b{display:block;font-family:"Space Grotesk";font-size:18px}
+.tl span{color:var(--mute);font-size:15px}
+.photo{width:132px;height:132px;border-radius:50%;object-fit:cover;object-position:50% 25%;display:block;border:3px solid var(--acc);margin-bottom:20px}
+@media(max-width:800px){.two{grid-template-columns:1fr}}
+</style>
+<section class="band" id="about"><div class="wrap two">
+ <div>
+  <h2>About me</h2>
+  <img class="photo" src="media/owen.jpg" alt="Owen Ingraham" width="120" height="120">
+  <p>I'm in my final year of Games Development (Software) at Glasgow Caledonian University. I like the problems where code meets what people actually feel: making a block push feel heavy but still fast, keeping a multiplayer match fair when someone drops out, or getting thousands of lights to render smoothly.</p>
+  <p>Communication is one of my strongest skills. Since 2022 I've worked part-time as a children's and youth pastor at Re:Hope Church in Glasgow, so I speak to groups every week, plan sessions and look after a team of volunteers. On team projects I'm usually the one who gets the meeting going and keeps us on track.</p><p>I also volunteer at the church in other ways, from running the screens and live stream to hospitality, cleaning and prayer ministry.</p>
+  <p>Outside work I play golf, wakeboard, cycle, play guitar and build PCs.</p>
+ </div>
+ <div>
+  <h2>Experience and education</h2>
+  <ul class="tl" id="tl"></ul>
+ </div>
+</div></section>
+
+<style>
+#contact .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:end;justify-content:space-between}
+#contact p{color:var(--mute);margin:12px 0 0;max-width:34em}
+.cl{display:flex;flex-direction:column;gap:10px;font-size:18px}
+.cl a{font-weight:600}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line);text-align:center}
+</style>
+<section class="band" id="contact"><div class="wrap">
+ <div><h2 style="margin:0">Let's talk</h2><p>I'm currently looking for a software role of any type, in Glasgow or Edinburgh.</p></div>
+ <div class="cl">
+  <span>owen.ingraham@icloud.com</span>
+  <a href="https://www.linkedin.com/in/owen-ingraham/">LinkedIn</a>
+  <a href="https://github.com/owenIngraham12">GitHub</a>
+ </div>
+</div></section>
+<footer>Owen Ingraham, Glasgow</footer>
+
+<script>
+{
+const P=[
+ {t:"Call Sign Falcon",s:"Solo HND project, Unity and C#, released on the App Store, 2025",wide:1,m:'<video src="media/falcon.mp4" poster="media/falcon-poster.jpg" controls preload="none" playsinline aria-label="Call Sign Falcon gameplay video"></video>',
+  p:["A 2D arcade bomber I built over six months for my HND at City of Glasgow College, then published on the App Store for iPhone.","Designed and built all 15 levels with different mission types, such as protecting an ally plane, scoring as many points as possible or destroying a set number of enemies, plus an endless mode that gets harder the longer you survive and unlockable plane skins.","Around 200 downloads, rated 5.0 from 12 ratings, and still played daily."],
+  k:["Unity","C#","iOS","Shipped product"],l:[["Get it on the App Store","https://apps.apple.com/gb/app/call-sign-falcon/id6746730571"]]},
+ {t:"A Blazing Adventure",s:"Team of 10, Unity and C#, brief from Blazing Griffin",m:'<img src="media/blazing.jpg" alt="A Blazing Adventure title screen" loading="lazy">',
+  p:["Worked on the core interaction mechanics: the lantern's fire ability, and the feel of pushing blocks so it is powerful and satisfying, including the fire and movement particle effects.","Ran weekly task planning and kept programmers, designers and artists in step through four-weekly client reviews."],
+  k:["Unity","C#","Client brief","Teamwork"],l:[["Play on itch.io","https://gcugames.itch.io/a-blazing-adventure"]]},
+ {t:"Graphics Programming",s:"Solo, C++, OpenGL 4.5 and GLSL, 2026",m:'<img src="media/graphics.jpg" alt="Space scene from my OpenGL renderer with a sun, moons and meteors" loading="lazy">',
+  p:["A real-time space scene with a sun, moons, a planet and thousands of meteors, built for my Graphics Programming module.","Moved the renderer from forward to deferred shading, with a G-buffer for position, normals, albedo, emission and depth.","Rendered the meteors as instanced point lights moved by compute shaders, my own extension beyond the labs, plus compute-shader bloom, tone mapping, FXAA and environment mapping."],
+  k:["C++","OpenGL","GLSL","GPU programming"],l:[["Code on GitHub","https://github.com/owenIngraham12"]]},
+ {t:"Networked arena shooter",s:"Solo, Unity 6 and Netcode for GameObjects, 2026",fit:1,m:'<img src="media/network.png" alt="Lobby of my multiplayer game showing three players and their ready status" loading="lazy">',
+  p:["A dedicated-server multiplayer game with server-authoritative state: the server decides what is true and keeps every player in sync.","Lobby with skins and four maps, plus reconnection that restores a player's progress if they drop out, even mid-game.","A catch-up upgrade system that gives trailing players better weapons to keep matches close."],
+  k:["C#","Client-server","Networking","Unity 6"],l:[["Code on GitHub","https://github.com/owenIngraham12"]]},
+ {t:"Tower of Time",s:"HNC team project, GameMaker, project lead",m:'<img src="media/tower.jpg" alt="Tower of Time: player sneaking past guards with view cones" loading="lazy">',
+  p:["A top-down stealth game across four levels: guards with view cones, stealth takedowns and collectible items.","A team project built on my concept, which I led as project lead."],
+  k:["GameMaker","Level design","Project lead"],l:[]},
+ {t:"Honours project",s:"In progress, 2026 to 2027",
+  p:["Comparing the limits of adaptability in genetic algorithms, using a low-fidelity racing game as the test environment."],
+  k:["Genetic algorithms","AI","Research"],l:[]}
+];
+document.getElementById("plist").innerHTML=P.map(x=>`<article class="proj${x.wide?" wide":""}">${x.m?`<div class="media${x.fit?" fit":""}">${x.m}</div>`:""}<div class="body"><h3>${x.t}</h3><div class="sub">${x.s}</div><ul class="pts">${x.p.map(i=>`<li>${i}</li>`).join("")}</ul><ul class="tags">${x.k.map(i=>`<li>${i}</li>`).join("")}</ul><div class="links">${x.l.map(([a,h])=>`<a href="${h}">${a}</a>`).join("")}</div></div></article>`).join("");
+
+const B=[["C# and C++","Gameplay systems, advanced graphics techniques, client-server networking and AI behaviours."],["Shipped to real users","A solo app released on the App Store, still played every day."],["Client and team delivery","Worked to a Blazing Griffin brief in a team of 10, running weekly planning."],["Leadership and communication","I speak to groups every week in my church role, and take the lead in team projects."]];
+document.getElementById("bring").innerHTML=B.map(([b,p])=>`<div><b>${b}</b><p>${p}</p></div>`).join("");
+const hv=document.getElementById("hero-vid");
+if(hv&&matchMedia("(prefers-reduced-motion: reduce)").matches){hv.removeAttribute("autoplay");hv.pause();hv.controls=true}
+const T=[["Proficient",["C#","Unity","Object-oriented design","Git and GitHub","Visual Studio","Debugging","GameMaker"]],["Working knowledge",["C++","OpenGL and GLSL","Data structures","C++ memory management","3D maths","3DS Max","Adobe and Affinity"]],["Familiar",["Unreal Engine"]],["People skills",["Public speaking","Communication","Leading teams and volunteers","Planning and prioritising"]]];
+document.getElementById("tiers").innerHTML=T.map(([h,a])=>`<div class="tier"><h3>${h}</h3><ul class="tags">${a.map(i=>`<li>${i}</li>`).join("")}</ul></div>`).join("");
+
+const L=[["BSc (Hons) Games Development (Software)","Glasgow Caledonian University, 2025 to 2027"],["Children's Pastor and Assistant Youth Pastor","Re:Hope Church, Glasgow, part-time, 2022 to present"],["HND Computer Games Development, Grade A","City of Glasgow College, 2023 to 2025"],["Barista","Lakeside Bible Camp, Washington State, summers 2024 and 2025"],["Volunteer: AV and live stream, hospitality, cleaning and prayer ministry","Re:Hope Church, 2019 to present"]];
+document.getElementById("tl").innerHTML=L.map(([b,s])=>`<li><b>${b}</b><span>${s}</span></li>`).join("");
+}
+</script>
+</body>
+</html>
